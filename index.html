@@ -2946,6 +2946,48 @@
                     </div>
                 </article>
 
+                <!-- Yalla Lamma -->
+                <article class="work-card" data-category="mobile" style="--i:1"
+                    data-gallery="img/projects/yalla-lamma-1.webp, img/projects/yalla-lamma-2.webp, img/projects/yalla-lamma-3.webp">
+                    <button type="button" class="work-media" aria-label="Open Yalla Lamma screenshots">
+                        <img src="img/projects/yalla-lamma-1.webp" alt="Yalla Lamma Arabic multiplayer party games app"
+                            width="1280" height="800" loading="lazy" decoding="async">
+                        <span class="work-badge" data-en="New" data-ar="جديد">New</span>
+                        <span class="work-count"><i class="far fa-images" aria-hidden="true"></i>3</span>
+                        <span class="view-pill" data-en="View Gallery" data-ar="عرض الصور">View Gallery</span>
+                    </button>
+                    <div class="work-body">
+                        <div class="work-top">
+                            <div class="work-tags">
+                                <span class="work-tag">Flutter</span>
+                                <span class="work-tag">Firebase</span>
+                                <span class="work-tag">Multiplayer</span>
+                            </div>
+                            <span class="work-platforms" role="img" aria-label="Android, iOS">
+                                <i class="fab fa-android" aria-hidden="true"></i>
+                                <i class="fab fa-apple" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                        <h3 data-en="Yalla Lamma" data-ar="يلا لَمّة">Yalla Lamma</h3>
+                        <p data-en="Arabic-first multiplayer party-games app: 50 games — Tarneeb, Baloot, chess, Ludo, billiards and more — played with friends in one persistent room, online, ranked 1v1, or solo against bots."
+                            data-ar="تطبيق ألعاب سهرة جماعية بالعربية: 50 لعبة — طرنيب، بلوت، شطرنج، لودو، بلياردو وأكثر — العب مع أصحابك في غرفة واحدة، أو أونلاين، أو مباراة 1v1، أو ضد البوتات.">
+                            Arabic-first multiplayer party-games app: 50 games — Tarneeb, Baloot, chess, Ludo,
+                            billiards and more — played with friends in one persistent room, online, ranked 1v1, or
+                            solo against bots.</p>
+                        <div class="work-links">
+                            <a href="https://ahmadalbarghash.tech/lamma-games/" class="work-link" target="_blank"
+                                rel="noopener noreferrer">
+                                <span data-en="Visit Website" data-ar="زيارة الموقع">Visit Website</span>
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://play.google.com/store/apps/details?id=com.yallalamma.app"
+                                class="store-link" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-google-play" aria-hidden="true"></i>Google Play
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
                 <!-- Atqin -->
                 <article class="work-card" data-category="mobile web" style="--i:1"
                     data-gallery="img/projects/atqin-1.webp, img/projects/atqin-2.webp, img/projects/atqin-3.webp, img/projects/atqin-4.webp, img/projects/atqin-5.webp">
@@ -3551,7 +3593,10 @@
 
             const canvas = document.getElementById('webgl');
             const wrap = canvas.parentElement;
-            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            let renderer;
+            try {
+                renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            } catch (e) { return; } // no WebGL: skip the 3D background, keep the page working
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
             const scene = new THREE.Scene();
@@ -4063,7 +4108,8 @@
         // ============================================================
         // LANGUAGE SWITCHER (EN <-> AR with RTL)
         // ============================================================
-        let currentLang = localStorage.getItem('language') || 'en';
+        let currentLang = 'en';
+        try { currentLang = localStorage.getItem('language') || 'en'; } catch (e) { }
         const langBtn = document.getElementById('lang-btn');
 
         function setLanguage(lang) {
@@ -4084,7 +4130,7 @@
 
         langBtn.addEventListener('click', () => {
             setLanguage(currentLang === 'en' ? 'ar' : 'en');
-            localStorage.setItem('language', currentLang);
+            try { localStorage.setItem('language', currentLang); } catch (e) { }
         });
 
         // ============================================================
