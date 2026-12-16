@@ -3,7 +3,7 @@
 # deletes anything it did not upload, so the other folders in public_html stay untouched.
 # Secrets (repo Settings → Secrets and variables → Actions):
 #   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   from hPanel → Files → FTP Accounts
-#   FTP_SERVER_DIR (optional)                 folder of the site as the FTP account sees it, default public_html/
+#   FTP_SERVER_DIR (optional)                 folder of the site as the FTP account sees it, default ./ (Hostinger's FTP login starts in public_html)
 name: Deploy to Hostinger
 
 on:
@@ -27,12 +27,13 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
-          server-dir: ${{ secrets.FTP_SERVER_DIR || 'public_html/' }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
           exclude: |
             **/.git*
             **/.git*/**
-            .github/**
-            .claude/**
-            .hostinger/**
-            test/**
-            .agent-frontend-dev.md
+            **/.github/**
+            **/.claude/**
+            **/.hostinger/**
+            **/test/**
+            **/.agent-frontend-dev.md
+            **/node_modules/**
