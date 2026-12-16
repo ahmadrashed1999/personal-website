@@ -1,0 +1,38 @@
+# Uploads the site to Hostinger over FTP on every push to main.
+# It uploads only files from this repo (changed ones after the first run) and never
+# deletes anything it did not upload, so the other folders in public_html stay untouched.
+# Secrets (repo Settings → Secrets and variables → Actions):
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   from hPanel → Files → FTP Accounts
+#   FTP_SERVER_DIR (optional)                 folder of the site as the FTP account sees it, default public_html/
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: ${{ secrets.FTP_SERVER_DIR || 'public_html/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .claude/**
+            .hostinger/**
+            test/**
+            .agent-frontend-dev.md
