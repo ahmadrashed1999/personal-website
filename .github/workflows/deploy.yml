@@ -28,6 +28,8 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
+          # a fresh name: the first run's record was written for the wrong folder
+          state-name: .ftp-deploy-state.json
           exclude: |
             **/.git*
             **/.git*/**
